@@ -68,6 +68,30 @@ public class ServletControlador extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        // No es necesario implementar nada por ahora
+        String accion = Optional.ofNullable(request.getParameter("accion")).orElse("listar");
+        switch(accion){
+            case "insertar":
+                this.insertarCliente(request, response);
+                break;
+            default:
+                this.listarClientes(request, response);
+        }
+        
+    }
+    
+    private void insertarCliente(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        // procesamos los datos del formulario
+        String nombre = request.getParameter("nombre");
+        String apellido = request.getParameter("apellido");
+        String email = request.getParameter("email");
+        String telefono = request.getParameter("telefono");
+        double saldo = Double.parseDouble(request.getParameter("saldo"));
+        
+        // Creamos un objeto de tipo cliente
+        Cliente cliente = new Cliente(nombre, apellido, email, telefono, saldo);
+        new ClienteDAO().insertar(cliente);
+        // Listamos los clientes
+        this.listarClientes(request, response);
     }
 }
