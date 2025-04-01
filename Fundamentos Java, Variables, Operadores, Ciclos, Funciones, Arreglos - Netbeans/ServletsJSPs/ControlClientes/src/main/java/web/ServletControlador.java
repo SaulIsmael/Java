@@ -76,12 +76,11 @@ public class ServletControlador extends HttpServlet {
             default:
                 this.listarClientes(request, response);
         }
-        
     }
     
     private void insertarCliente(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        // procesamos los datos del formulario
+        // Procesamos los datos del formulario
         String nombre = request.getParameter("nombre");
         String apellido = request.getParameter("apellido");
         String email = request.getParameter("email");
@@ -91,7 +90,8 @@ public class ServletControlador extends HttpServlet {
         // Creamos un objeto de tipo cliente
         Cliente cliente = new Cliente(nombre, apellido, email, telefono, saldo);
         new ClienteDAO().insertar(cliente);
-        // Listamos los clientes
-        this.listarClientes(request, response);
+
+        // Redireccionamos para evitar la doble inserción al refrescar
+        response.sendRedirect("ServletControlador"); // Redirige al listado de clientes
     }
 }

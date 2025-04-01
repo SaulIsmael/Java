@@ -63,14 +63,14 @@
                         </h4>
                     </div>
                 </div>
-                 <!-- Totales de personas -->       
-                 <div class="card text-center bg-success text-white mb-3">
-                     <div class="card-body">
-                         <h3>Total Cliente</h3>
-                         <h4 class="display-6">
-                             <i class="bi bi-people"></i> ${totalClientes}
-                         </h4>
-                     </div>                        
+                <!-- Totales de personas -->       
+                <div class="card text-center bg-success text-white mb-3">
+                    <div class="card-body">
+                        <h3>Total Cliente</h3>
+                        <h4 class="display-6">
+                            <i class="bi bi-people"></i> ${totalClientes}
+                        </h4>
+                    </div>                        
                 </div>
             </div>
         </div>
