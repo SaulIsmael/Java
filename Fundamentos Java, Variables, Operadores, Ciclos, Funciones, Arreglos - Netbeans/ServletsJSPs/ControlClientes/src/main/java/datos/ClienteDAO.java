@@ -3,8 +3,6 @@ package datos;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 import modelo.Cliente;
 
 /**
@@ -20,7 +18,10 @@ public class ClienteDAO {
             "INSERT INTO clientes(nombre, apellido, email, telefono, saldo) VALUES(?, ?, ?, ?, ?)";
     private static final String SQL_SELECT_BY_ID = 
             "SELECT id_cliente, nombre, apellido, email, telefono, saldo FROM clientes WHERE id_cliente = ?";
-    
+    private static final String SQL_UPDATE =
+            "UPDATE clientes SET nombre = ?, apellido = ?, email = ?, telefono = ?, saldo= ? WHERE id_cliente = ?";
+    private static final String SQL_DELETE = 
+            "DELETE FROM clientes WHERE id_cliente = ?";    
     public List<Cliente> listar(){
         List<Cliente> clientes = new ArrayList<>();
         try(Connection conn = Conexion.getConnection();
@@ -82,4 +83,36 @@ public class ClienteDAO {
         return cliente;
     }
     
+      public int actualizar(Cliente cliente){
+        int rows = 0;
+        try(Connection conn = Conexion.getConnection();
+                PreparedStatement stmt =  conn.prepareStatement(SQL_UPDATE)){
+            stmt.setString(1, cliente.getNombre());
+            stmt.setString(2, cliente.getApellido());
+            stmt.setString(3, cliente.getEmail());
+            stmt.setString(4, cliente.getTelefono());
+            stmt.setDouble(5, cliente.getSaldo());
+            stmt.setInt(6, cliente.getIdCliente());
+            
+            rows = stmt.executeUpdate();
+        } catch (SQLException ex) {
+            ex.printStackTrace(System.out);
+        }
+        return rows;
+    }
+    
+      
+    public int eliminar(Cliente cliente){
+        int rows = 0;
+        try(Connection conn = Conexion.getConnection();
+                PreparedStatement stmt =  conn.prepareStatement(SQL_DELETE)){
+            
+            stmt.setInt(1, cliente.getIdCliente());
+            
+            rows = stmt.executeUpdate();
+        } catch (SQLException ex) {
+            ex.printStackTrace(System.out);
+        }
+        return rows;
+    }
 }
