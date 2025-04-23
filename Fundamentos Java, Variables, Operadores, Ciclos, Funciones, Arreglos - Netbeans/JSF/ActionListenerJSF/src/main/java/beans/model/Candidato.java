@@ -7,10 +7,6 @@ import java.util.Date;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/**
- *
- * @author SaulMansilla
- */
 @Named("candidato")
 @SessionScoped
 public class Candidato implements Serializable {
@@ -20,14 +16,14 @@ public class Candidato implements Serializable {
     private String nombre;
     private String apellido;
     private int salarioDeseado;
-    private Date fechaNacimineto;
+    private Date fechaNacimiento;
     private String codigoPostal;
     private String colonia;
     private String ciudad;
     private String comentario;
 
     public Candidato() {
-        log.info("Creando el objeto candidato");
+        log.info("Creando el objeto Candidato");
         //this.nombre = "Introduce tu nombre";
     }
 
@@ -54,16 +50,16 @@ public class Candidato implements Serializable {
     }
 
     public void setSalarioDeseado(int salarioDeseado) {
-        log.info("Actualizando salario: " + salarioDeseado);
+        log.info("Actuaizando salario: " + salarioDeseado);
         this.salarioDeseado = salarioDeseado;
     }
 
-    public Date getFechaNacimineto() {
-        return fechaNacimineto;
+    public Date getFechaNacimiento() {
+        return fechaNacimiento;
     }
 
-    public void setFechaNacimineto(Date fechaNacimineto) {
-        this.fechaNacimineto = fechaNacimineto;
+    public void setFechaNacimiento(Date fechaNacimiento) {
+        this.fechaNacimiento = fechaNacimiento;
     }
 
     public String getCodigoPostal() {

@@ -6,7 +6,7 @@
     <h:head>
         <meta charset="UTF-8"/>
         <title>Bolsa de Trabajo V1</title>
-    </h:head>  
+    </h:head>
     <h:body>
         <h:form id="vacanteForm">
             <h:messages globalOnly="true"/>
@@ -24,16 +24,16 @@
                 <tr>
                     <td><h:outputLabel for="salarioDeseado" value="#{msgs['vacanteForm.salarioDeseado']}"/></td>
                     <td>
-                        <h:inputText id="SalarioDeseado" required="true" value="#{candidato.salarioDeseado}">
-                            <f:validateLongRange minimum="500" maximum="5000"/>                     
-                        </h:inputText>                            
+                        <h:inputText id="salarioDeseado" required="true" value="#{candidato.salarioDeseado}">
+                            <f:validateLongRange minimum="500" maximum="5000"/>
+                        </h:inputText>
                     </td>
-                    <td><h:message for="SalarioDeseado"/></td>
+                    <td><h:message for="salarioDeseado"/></td>
                 </tr>
                 <tr>
                     <td><h:outputLabel for="fechaNacimiento" value="#{msgs['vacanteForm.fechaNacimiento']}"/></td>
                     <td>
-                        <h:inputText id="fechaNacimiento" required="true" value="#{candidato.fechaNacimineto}">
+                        <h:inputText id="fechaNacimiento" required="true" value="#{candidato.fechaNacimiento}">
                             <f:convertDateTime pattern="dd/MM/yyyy"/>
                         </h:inputText>
                     </td>
@@ -45,19 +45,19 @@
                                      required="true" value="#{candidato.codigoPostal}"
                                      valueChangeListener="#{vacanteForm.codigoPostalListener}"/>
                     </td>
-                    <td><h:message for="codigoPostal"/></td>
+                    <td><h:message for="codigoPostal" /></td>
                 </tr>
                 <tr>
                     <td><h:outputLabel for="colonia" value="#{msgs['vacanteForm.colonia']}"/></td>
                     <td><h:inputText id="colonia" required="true" value="#{candidato.colonia}"/>
                     </td>
-                    <td><h:message for="colonia"/></td>
+                    <td><h:message for="colonia" /></td>
                 </tr>
-                <tr>
+                 <tr>
                     <td><h:outputLabel for="ciudad" value="#{msgs['vacanteForm.ciudad']}"/></td>
                     <td><h:inputText id="ciudad" required="true" value="#{candidato.ciudad}"/>
                     </td>
-                    <td><h:message for="ciudad"/></td>
+                    <td><h:message for="ciudad" /></td>
                 </tr>
             </table>
             <table>
@@ -65,19 +65,17 @@
                     <td>
                         <h:commandLink actionListener="#{vacanteForm.ocultarComentario}"
                                        immediate="true" rendered="#{!vacanteForm.comentarioEnviado}"
-                                       value="#{msgs['vacanteForm.mostrar']}"/>
+                                       value="#{msgs['vacanteForm.mostrar']}" />
                         <h:commandLink actionListener="#{vacanteForm.ocultarComentario}" immediate="true"
-                                       rendered="#{vacanteForm.comentarioEnviado}"
-                                       value="#{msgs['vacanteForm.ocultar']}"/>
+                                       rendered="#{vacanteForm.comentarioEnviado}" 
+                                       value="#{msgs['vacanteForm.ocultar']}" />
                     </td>
                 </tr>
             </table>
             <h:panelGroup rendered="#{vacanteForm.comentarioEnviado}">
                 <table>
                     <tr>
-                        <td>
-                            <h:outputLabel for="comentario" value="#{msgs['vacanteForm.comentario']}"/>
-                        </td>
+                        <td><h:outputLabel for="comentario" value="#{msgs['vacanteForm.comentario']}"/></td>
                     </tr>
                     <tr>
                         <td>
@@ -85,8 +83,8 @@
                         </td>
                     </tr>
                 </table>
-                <h:commandButton action="#{vacanteForm.enviar}" value="#{msgs['vacanteForm.enviar']}"/>
             </h:panelGroup>
+            <h:commandButton action="#{vacanteForm.enviar}" value="#{msgs['vacanteForm.enviar']}" />
         </h:form>
     </h:body>
 </html>
