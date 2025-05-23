@@ -1,15 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
+
     <groupId>mx.com.gm</groupId>
     <artifactId>HolaMundoEJB</artifactId>
     <version>1.0</version>
-    <packaging>jar</packaging>
+    <packaging>ejb</packaging>
+
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.release>21</maven.compiler.release>
-        <exec.mainClass>HolaMundoEJB</exec.mainClass>
+        <maven.compiler.release>8</maven.compiler.release>
     </properties>
+
     <dependencies>
         <dependency>
             <groupId>javax</groupId>
@@ -17,12 +21,12 @@
             <version>8.0.1</version>
             <scope>provided</scope>
         </dependency>
-        <!--Libreria para ejecutar el cliente del EJB-->
+
+        <!-- Cliente EJB -->
         <dependency>
             <groupId>org.glassfish.main.appclient</groupId>
             <artifactId>gf-client</artifactId>
             <version>5.0.1</version>
         </dependency>
     </dependencies>
-    
 </project>

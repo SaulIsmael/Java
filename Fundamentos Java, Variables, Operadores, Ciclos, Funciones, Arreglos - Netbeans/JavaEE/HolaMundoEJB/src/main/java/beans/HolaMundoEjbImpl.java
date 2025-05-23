@@ -1,11 +1,7 @@
+
 package beans;
 
 import javax.ejb.Stateless;
-
-/**
- *
- * @author SaulMansilla
- */
 
 @Stateless
 public class HolaMundoEjbImpl implements HolaMundoEjbRemote{
